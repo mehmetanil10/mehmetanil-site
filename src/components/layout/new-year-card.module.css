@@ -95,21 +95,14 @@
   padding: 10px 24px clamp(32px, 7vw, 46px);
 }
 
-.countdown,
+.dial,
 .message {
   grid-area: 1 / 1;
 }
 
-.countdown {
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding-top: 8px;
-}
-
 .dial {
   position: relative;
+  justify-self: center;
   display: grid;
   place-items: center;
   width: clamp(94px, 23vw, 120px);
@@ -128,24 +121,6 @@
 .dial span {
   color: #fff3d5;
   padding-bottom: 0.06em;
-}
-
-.skip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 14px;
-  font-size: 14px;
-  color: #f2cd89;
-  border-radius: 8px;
-}
-
-.skip:hover,
-.skip:focus-visible {
-  background: #ffcc6614;
-  color: #fff7df;
-  outline-color: #f2cd89;
 }
 
 .title {

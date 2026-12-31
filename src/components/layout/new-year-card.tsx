@@ -1,15 +1,19 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import confetti from "canvas-confetti";
-import { ArrowRight, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { useEffect, useState } from "react";
 import styles from "./new-year-card.module.css";
 
 const countdownSeconds = 10;
 
-export default function NewYearCard({ onDismiss }: { onDismiss: () => void }) {
+type NewYearCardProps = {
+  onShow: () => void;
+  onDismiss: () => void;
+};
+
+export default function NewYearCard({ onShow, onDismiss }: NewYearCardProps) {
   const [open, setOpen] = useState(true);
   const [seconds, setSeconds] = useState(countdownSeconds);
-  const closeButton = useRef<HTMLButtonElement>(null);
   const revealed = seconds === 0;
 
   useEffect(() => {
@@ -58,9 +62,8 @@ export default function NewYearCard({ onDismiss }: { onDismiss: () => void }) {
     <Dialog.Root open={open} onOpenChange={(next) => !next && dismiss()}>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay}>
-          <Dialog.Content className={styles.card}>
+          <Dialog.Content className={styles.card} onOpenAutoFocus={onShow}>
             <Dialog.Close
-              ref={closeButton}
               aria-label="Yeni yıl mesajını kapat"
               className={styles.close}
             >
@@ -75,28 +78,16 @@ export default function NewYearCard({ onDismiss }: { onDismiss: () => void }) {
             </Dialog.Description>
             <div className={styles.stage}>
               {!revealed && (
-                <div className={styles.countdown}>
-                  <div className={styles.dial} role="timer" aria-label={`${seconds} saniye kaldı`}>
-                    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                      <circle cx="50" cy="50" r="47" stroke="#f2cd8933" />
-                      <circle
-                        cx="50" cy="50" r="47" stroke="currentColor"
-                        strokeWidth="2" strokeLinecap="round" pathLength={countdownSeconds}
-                        strokeDasharray={countdownSeconds} strokeDashoffset={countdownSeconds - seconds}
-                      />
-                    </svg>
-                    <span key={seconds}>{seconds}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className={styles.skip}
-                    onClick={() => {
-                      closeButton.current?.focus();
-                      setSeconds(0);
-                    }}
-                  >
-                    Kartı şimdi aç <ArrowRight size={15} aria-hidden="true" />
-                  </button>
+                <div className={styles.dial} role="timer" aria-label={`${seconds} saniye kaldı`}>
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="47" stroke="#f2cd8933" />
+                    <circle
+                      cx="50" cy="50" r="47" stroke="currentColor"
+                      strokeWidth="2" strokeLinecap="round" pathLength={countdownSeconds}
+                      strokeDasharray={countdownSeconds} strokeDashoffset={countdownSeconds - seconds}
+                    />
+                  </svg>
+                  <span key={seconds}>{seconds}</span>
                 </div>
               )}
               <div aria-live="polite" aria-atomic="true" className={styles.message}>

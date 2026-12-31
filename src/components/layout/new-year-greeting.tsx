@@ -1,24 +1,25 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { startsAt, endsAt } from "@/lib/new-year";
 
 const GreetingCard = dynamic(() => import("./new-year-card"), { ssr: false });
 
-const dismissalKey = "mehmetanil-new-year-2027-dismissed";
+// Show this edition once, independently of dismissals of the previous card.
+const cardKey = "mehmetanil-new-year-2027-izmir-v2";
 
-function wasDismissed() {
+function readCardState() {
   try {
-    return localStorage.getItem(dismissalKey) === "1";
+    return localStorage.getItem(cardKey);
   } catch {
-    return false;
+    return null;
   }
 }
 
-function rememberDismissal() {
+function rememberCard(state: "shown" | "dismissed") {
   try {
-    localStorage.setItem(dismissalKey, "1");
+    localStorage.setItem(cardKey, state);
   } catch {
     // The dialog still closes when browser storage is disabled.
   }
@@ -26,15 +27,17 @@ function rememberDismissal() {
 
 export function NewYearGreeting() {
   const [active, setActive] = useState(false);
+  const shownHere = useRef(false);
 
   useEffect(() => {
-    if (Date.now() >= endsAt || wasDismissed()) return;
+    if (Date.now() >= endsAt || readCardState()) return;
 
     let timer: number;
     function syncGreeting() {
       window.clearTimeout(timer);
       const now = Date.now();
-      const eligible = now < endsAt && !wasDismissed();
+      const state = readCardState();
+      const eligible = now < endsAt && (!state || (shownHere.current && state === "shown"));
       setActive(eligible && now >= startsAt);
       if (eligible) {
         const nextChange = now < startsAt ? startsAt : endsAt;
@@ -54,5 +57,15 @@ export function NewYearGreeting() {
     };
   }, []);
 
-  return active ? <GreetingCard onDismiss={rememberDismissal} /> : null;
+  if (!active) return null;
+
+  return (
+    <GreetingCard
+      onShow={() => {
+        shownHere.current = true;
+        rememberCard("shown");
+      }}
+      onDismiss={() => rememberCard("dismissed")}
+    />
+  );
 }
