@@ -6,7 +6,7 @@ import HomePage from "../page";
 export const dynamic = "force-dynamic";
 
 const title = "Mutlu Yıllar! ✨ | Mehmet Anıl";
-const description = "2027 için sana küçük bir kart hazırladım. Yeni yılın kutlu olsun!";
+const description = "2027 için küçük bir kart, Yeni yılınız kutlu olsun!";
 const site = "https://mehmetanil-site.vercel.app";
 const image = `${site}/images/mutlu-yillar-2027.jpg`;
 
