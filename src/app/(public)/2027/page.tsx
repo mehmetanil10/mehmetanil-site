@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const title = "Mutlu Yıllar! ✨ | Mehmet Anıl";
 const description = "2027 için küçük bir kart, Yeni yılınız kutlu olsun!";
 const site = "https://mehmetanil-site.vercel.app";
-const image = `${site}/images/mutlu-yillar-2027.jpg`;
+const image = `${site}/images/mutlu-yillar-izmir-2027.jpg`;
 
 export function generateMetadata(): Metadata {
   const now = Date.now();
@@ -30,7 +30,7 @@ export function generateMetadata(): Metadata {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "İstanbul Boğazı üzerinde altın havai fişekler ve 2027 yazısı",
+        alt: "İzmir Saat Kulesi, körfezde bir vapur ve altın renkli 2027 yazısı",
       }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },

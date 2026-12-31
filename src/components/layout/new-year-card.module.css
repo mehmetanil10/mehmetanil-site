@@ -50,8 +50,8 @@
   position: relative;
   aspect-ratio: 2;
   margin-top: 30px;
-  background: url("/images/istanbul-2027.webp") center / cover;
-  mask-image: linear-gradient(transparent, black 13%, black 83%, transparent);
+  background: url("/images/izmir-2027.webp") center / cover;
+  mask-image: linear-gradient(transparent, black 5%, black 88%, transparent);
 }
 
 .year {
@@ -89,8 +89,63 @@
   width: 2.6%;
 }
 
-.message {
+.stage {
+  display: grid;
+  align-items: center;
   padding: 10px 24px clamp(32px, 7vw, 46px);
+}
+
+.countdown,
+.message {
+  grid-area: 1 / 1;
+}
+
+.countdown {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(94px, 23vw, 120px);
+  aspect-ratio: 1;
+  font: 400 clamp(48px, 12vw, 64px)/1 "Times New Roman", serif;
+  color: #f6c974;
+  background: radial-gradient(circle, #f5b24b19, transparent 70%);
+}
+
+.dial svg {
+  position: absolute;
+  width: 100%;
+  transform: rotate(-90deg);
+}
+
+.dial span {
+  color: #fff3d5;
+  padding-bottom: 0.06em;
+}
+
+.skip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px;
+  font-size: 14px;
+  color: #f2cd89;
+  border-radius: 8px;
+}
+
+.skip:hover,
+.skip:focus-visible {
+  background: #ffcc6614;
+  color: #fff7df;
+  outline-color: #f2cd89;
 }
 
 .title {
@@ -140,7 +195,7 @@
     margin: 0;
     mask-image:
       linear-gradient(to left, transparent, black 12%),
-      linear-gradient(transparent, black 12%, black 84%, transparent);
+      linear-gradient(transparent, black 5%, black 88%, transparent);
     mask-composite: intersect;
   }
 
@@ -148,8 +203,13 @@
     font-size: min(12vw, 92px);
   }
 
-  .message {
+  .stage {
     padding: 56px 18px 32px;
+  }
+
+  .dial {
+    width: 94px;
+    font-size: 48px;
   }
 
   .title {
@@ -168,6 +228,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .dial circle:last-child {
+    transition: stroke-dashoffset 450ms ease-out;
+  }
+
+  .dial span {
+    animation: tick 400ms ease-out;
+  }
+
+  .revealed {
+    animation: rise 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .overlay {
     animation: appear 320ms ease-out;
   }
@@ -195,11 +267,15 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 3.5% 18%, #ffda8e88, transparent 11%),
-      radial-gradient(circle at 95% 17%, #ffc46588, transparent 12%),
-      radial-gradient(circle at 85% 18%, #ffe8b080, transparent 8%);
+      radial-gradient(circle at 4% 14%, #ffda8e88, transparent 11%),
+      radial-gradient(circle at 98% 18%, #ffc46588, transparent 12%),
+      radial-gradient(circle at 94% 40%, #ffe8b080, transparent 8%);
     animation: appear 1.7s ease-in-out infinite alternate;
   }
+}
+
+@keyframes tick {
+  from { opacity: 0.4; transform: scale(1.18); }
 }
 
 @keyframes appear {
