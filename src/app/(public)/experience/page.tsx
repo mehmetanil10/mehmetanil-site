@@ -15,33 +15,36 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Deneyim",
   description:
-    "Mehmet Anıl'ın ERP, SQL Server, raporlama, iş analizi ve yazılım geliştirme odaklı profesyonel deneyimi.",
+    "Mehmet Anıl’ın Teknikaplast’taki BT Sorumlusu görevi, C# ve Power Automate ile süreç otomasyonu, SQL Server ve ERP deneyimi.",
 };
+
+const latest = experiences[0];
+const internshipCount = experiences.filter((item) => item.type === "intern").length;
 
 const engineeringFocus = [
   {
-    icon: BriefcaseBusiness,
-    label: "Kurumsal sistemler",
-    value: "ERP & Production",
+    icon: Workflow,
+    label: "Süreç otomasyonu",
+    value: "C# ve Power Automate",
   },
   {
     icon: Database,
-    label: "Veri çözümleri",
-    value: "SQL & Raporlama",
+    label: "SQL Server",
+    value: "Raporlama ve optimizasyon",
   },
   {
-    icon: Workflow,
-    label: "İhtiyaçtan çözüme",
-    value: "İş Analizi",
+    icon: BriefcaseBusiness,
+    label: "Kurumsal sistemler",
+    value: "ERP ve uygulama desteği",
   },
 ];
 
 const careerPath = [
-  "IT Operasyonları",
-  "Süreç ve Raporlama",
-  "AI Uygulamaları",
-  "ERP ve Veri Sistemleri",
-  "Full-Stack Ürün Geliştirme",
+  "Fabrika uygulamaları",
+  "İş akışları ve raporlama",
+  "Yapay zekâ destekli uygulamalar",
+  "ERP ve SQL Server",
+  "BT yönetimi ve otomasyon",
 ];
 
 export default function ExperiencePage() {
@@ -58,13 +61,13 @@ export default function ExperiencePage() {
             </div>
 
             <h1 className="max-w-4xl text-4xl font-semibold leading-[1.12] tracking-[-0.035em] md:text-6xl">
-              Sistem desteğinden ürün geliştirmeye uzanan mühendislik yolculuğu.
+              Uygulama desteğinden süreç otomasyonuna
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-muted-foreground md:text-lg">
-              Kurumsal ERP sistemleri, canlı veritabanları, süreç otomasyonu ve
-              yapay zekâ destekli uygulamalar üzerinde çalıştım. Operasyonel
-              ihtiyaçları analiz ederek güvenilir, ölçülebilir ve sürdürülebilir
-              yazılım çözümlerine dönüştürüyorum.
+              Teknikaplast’ta BT Sorumlusu olarak C# ve Power Automate ile
+              şirket içi iş akışlarını otomatikleştiriyorum. SQL Server’da
+              raporlar geliştiriyor ve yavaş çalışan sorguları iyileştiriyorum.
+              Daha önce Uzser Teknoloji’de kurumsal ERP sistemlerine destek verdim.
             </p>
           </div>
 
@@ -75,14 +78,11 @@ export default function ExperiencePage() {
                   <BriefcaseBusiness size={19} />
                 </span>
                 <div>
-                  <p
-                    lang="en"
-                    className="font-mono text-[10px] tracking-[0.18em] text-primary"
-                  >
-                    CAREER SNAPSHOT
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-primary">
+                    KARİYER ÖZETİ
                   </p>
                   <p className="mt-1 text-sm font-medium">
-                    Profesyonel gelişim özeti
+                    İş deneyimi ve stajlar
                   </p>
                 </div>
               </div>
@@ -91,10 +91,10 @@ export default function ExperiencePage() {
             <div className="p-5">
               <div className="rounded-xl border border-border/50 bg-background/50 p-4">
                 <p className="font-mono text-2xl font-semibold tracking-tight">
-                  2023 — 2026
+                  2023 – Bugün
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Profesyonel gelişim dönemi
+                  İlk stajımdan bugüne
                 </p>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border/50 pt-4">
@@ -108,7 +108,7 @@ export default function ExperiencePage() {
                   </div>
                   <div>
                     <p className="text-xs font-medium leading-5">
-                      Tam zamanlı + staj
+                      {experiences.length - internshipCount} iş · {internshipCount} staj
                     </p>
                     <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                       Deneyim yapısı
@@ -119,27 +119,25 @@ export default function ExperiencePage() {
 
               <div className="mt-3 rounded-xl border border-border/50 bg-background/50 p-4">
                 <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-primary">
-                  Son görev
+                  Güncel görev
                 </p>
                 <p className="mt-2 text-sm font-medium">
-                  Software Support Specialist
+                  {latest.company} · {latest.role}
                 </p>
                 <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                  Yazılım Destek · Raporlama · İş Analizi
+                  {latest.period}
                 </p>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {["ERP", "SQL Server", "Raporlama", "İş Analizi"].map(
-                  (focus) => (
-                    <span
-                      key={focus}
-                      className="rounded-md border border-border/50 bg-secondary/70 px-2.5 py-1 font-mono text-[9px] text-muted-foreground"
-                    >
-                      {focus}
-                    </span>
-                  ),
-                )}
+                {latest.stack?.map((focus) => (
+                  <span
+                    key={focus}
+                    className="rounded-md border border-border/50 bg-secondary/70 px-2.5 py-1 font-mono text-[9px] text-muted-foreground"
+                  >
+                    {focus}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -188,13 +186,9 @@ export default function ExperiencePage() {
               Profesyonel Deneyim
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
-              Problemler, sorumluluklar ve katkılar
+              Görevlerim ve sorumluluklarım
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground">
-            Her rol, operasyonel ihtiyaçları anlamaktan teknik çözüm üretmeye
-            uzanan kariyer gelişimimin bir parçası.
-          </p>
         </div>
 
         <div className="relative">
@@ -203,6 +197,7 @@ export default function ExperiencePage() {
           <div className="space-y-10">
             {experiences.map((experience, index) => {
               const isPrimary = index === 0;
+              const typeLabel = experience.type === "intern" ? "Staj" : "Tam zamanlı";
 
               return (
                 <article key={experience.company} className="relative">
@@ -216,12 +211,14 @@ export default function ExperiencePage() {
                   </div>
 
                   <div className="absolute left-0 top-6 hidden w-[145px] text-right md:block">
-                    <p className="font-mono text-xs leading-5 text-muted-foreground">
+                    <p className="text-balance font-mono text-xs leading-5 text-muted-foreground">
                       {experience.period}
                     </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-primary">
-                      {experience.type === "full-time" ? "Tam zamanlı" : "Staj"}
-                    </p>
+                    {experience.type && (
+                      <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-primary">
+                        {typeLabel}
+                      </p>
+                    )}
                   </div>
 
                   <div className="ml-10 md:ml-[205px]">
@@ -242,7 +239,7 @@ export default function ExperiencePage() {
                               </h3>
                               {isPrimary ? (
                                 <span className="rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-primary">
-                                  Production deneyimi
+                                  Güncel görev
                                 </span>
                               ) : null}
                             </div>
@@ -256,13 +253,15 @@ export default function ExperiencePage() {
                             ) : null}
                           </div>
 
-                          <div className="flex items-center gap-2 md:hidden">
+                          <div className="flex flex-wrap items-center gap-2 md:hidden">
                             <span className="font-mono text-[11px] text-muted-foreground">
                               {experience.period}
                             </span>
-                            <span className="rounded-full bg-primary/10 px-2 py-1 text-[9px] uppercase tracking-wider text-primary">
-                              {experience.type === "full-time" ? "Tam zamanlı" : "Staj"}
-                            </span>
+                            {experience.type && (
+                              <span className="rounded-full bg-primary/10 px-2 py-1 text-[9px] uppercase tracking-wider text-primary">
+                                {typeLabel}
+                              </span>
+                            )}
                           </div>
                         </div>
 
@@ -301,25 +300,6 @@ export default function ExperiencePage() {
                             ))}
                           </div>
                         ) : null}
-
-                        <div className="mt-7 border-t border-border/50 pt-5">
-                          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                            Teknik kapsam
-                          </p>
-                          <ul className="grid gap-2 md:grid-cols-2">
-                            {experience.highlights
-                              .slice(0, isPrimary ? 4 : 2)
-                              .map((highlight) => (
-                                <li
-                                  key={highlight}
-                                  className="flex gap-2 text-xs leading-5 text-muted-foreground"
-                                >
-                                  <span className="mt-[3px] text-primary">›</span>
-                                  <span>{highlight}</span>
-                                </li>
-                              ))}
-                          </ul>
-                        </div>
 
                         {experience.stack?.length ? (
                           <div className="mt-6 flex flex-wrap gap-1.5">

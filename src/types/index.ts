@@ -67,7 +67,7 @@ export type Experience = {
   positioning?: string;
   summary?: string;
   period: string;
-  type: "full-time" | "intern";
+  type?: "full-time" | "intern";
   highlights: string[];
   focusAreas?: {
     title: string;

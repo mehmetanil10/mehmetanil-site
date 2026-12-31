@@ -465,119 +465,104 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
 
 export const experiences: Experience[] = [
   {
-    company: "Uzser Teknoloji",
-    role: "Software Support Specialist",
-    positioning: "Yazılım Destek · Raporlama · İş Analizi",
+    company: "Teknikaplast",
+    role: "BT Sorumlusu",
+    positioning: "Yazılım geliştirme · Süreç otomasyonu · BT altyapısı",
+    period: "Eylül 2026 – Devam ediyor",
     summary:
-      "Kurumsal müşterilerin Logo ERP sistemlerinde yazılım desteği sağladım; kullanıcı ve departman ihtiyaçlarını analiz ederek SQL Server tabanlı özel raporlar, sorgular ve veri çözümleri geliştirdim.",
-    period: "Kasım 2024 – Şubat 2026",
-    type: "full-time",
+      "İş birimleriyle birlikte form, onay ve takip süreçlerini inceliyor, elle yürütülen adımları dijitalleştiriyorum. Şirketin BT altyapısının, uygulamalarının ve veri sistemlerinin sürekliliğinden sorumluyum.",
     highlights: [
-      "Logo Software iş ortağı olarak kurumsal müşterilere ERP sistem desteği sağlandı",
-      "SQL Server üzerinde karmaşık sorgular, view'lar ve raporlar geliştirildi",
-      "Karar destek ve operasyonel izleme amaçlı veri odaklı özel raporlar oluşturuldu",
-      "Müşteri veritabanlarında index analizi, yeniden yapılandırma ve tuning gerçekleştirildi",
-      "Execution plan analizi ile yavaş sorgular tespit edilerek optimize edildi",
-      "Yüksek trafikli production ortamlarında sorgu optimizasyonu uygulandı",
-      "Canlı sistemlerde minimal downtime ile veritabanı bakım ve performans iyileştirmeleri yapıldı",
+      "C# ve Power Automate ile form, onay ve takip süreçlerini otomatikleştiriyorum.",
+      "SQL Server’da operasyonel raporlar geliştiriyor ve sorgu performansını iyileştiriyorum.",
     ],
     focusAreas: [
       {
-        title: "Yazılım desteği",
+        title: "Yazılım ve otomasyon",
         description:
-          "Logo ERP kullanıcı sorunları, canlı sistem takibi ve operasyonel teknik destek süreçleri.",
-      },
-      {
-        title: "Raporlama ve veri",
-        description:
-          "SQL sorguları, view'lar, özel raporlar ve karar destek çıktılarının geliştirilmesi.",
-      },
-      {
-        title: "İş analizi",
-        description:
-          "Kullanıcı ihtiyaçlarının anlaşılması, iş süreçlerinin incelenmesi ve teknik çözüme dönüştürülmesi.",
-      },
-    ],
-    stack: ["SQL Server", "T-SQL", "ERP (Logo)", "Index Tuning", "Execution Plans"],
-  },
-  {
-    company: "SYPR Yazılım Yapay Zeka",
-    role: "Intern Software Engineer",
-    positioning: "Yapay Zekâ · Web Uygulaması",
-    summary:
-      "AI destekli reklam optimizasyon ürününün web uygulaması ve algoritma entegrasyonlarında görev aldım.",
-    period: "Şubat 2024 – Haziran 2024",
-    type: "intern",
-    highlights: [
-      "Node.js, JavaScript, AppSmith ve Vue.js ile AI destekli reklam optimizasyon uygulaması geliştirildi",
-      "Müşteriler için reklam verimliliğini artıran AI çözümleri geliştirildi",
-      "Reklam stratejilerini optimize eden karmaşık algoritmalar entegre edildi",
-    ],
-    focusAreas: [
-      {
-        title: "Ürün geliştirme",
-        description:
-          "Node.js, Vue.js ve AppSmith ile ürün özelliklerinin geliştirilmesine katkı.",
-      },
-      {
-        title: "AI entegrasyonu",
-        description:
-          "Reklam verimliliğine odaklanan algoritmaların uygulama akışına entegre edilmesi.",
-      },
-    ],
-    stack: ["Node.js", "JavaScript", "Vue.js", "AppSmith"],
-  },
-  {
-    company: "Teleset Group",
-    role: "IT Intern",
-    positioning: "Süreç Tasarımı · Raporlama",
-    summary:
-      "İş akışlarının dijitalleştirilmesi, form tasarımı ve operasyonel raporlama çalışmalarına destek verdim.",
-    period: "Eylül 2023 – Ocak 2024",
-    type: "intern",
-    highlights: [
-      "Form, iş akışı ve iş süreçleri yönetim araçları tasarımında destek sağlandı",
-      "Raporlama ve dijitalleşme çalışmalarına katkıda bulunuldu",
-      "Süreç iyileştirmeleri ile sistem verimliliği artırıldı",
-    ],
-    focusAreas: [
-      {
-        title: "Süreç dijitalleştirme",
-        description:
-          "Form ve iş akışı yönetim araçlarının hazırlanmasına verilen destek.",
+          "İş birimlerinin ihtiyaçlarına göre C# ile uygulamalar geliştiriyor, Power Automate ile onay akışları kuruyorum.",
       },
       {
         title: "Operasyonel raporlama",
         description:
-          "Dijitalleşme ve süreç iyileştirme çalışmalarını destekleyen raporlama faaliyetleri.",
+          "Ekiplerin ihtiyaç duydukları verilere erişmesi için SQL Server’da sorgular, görünümler ve raporlar hazırlıyorum.",
+      },
+      {
+        title: "Sorgu performansı",
+        description:
+          "Yavaş çalışan sorguların yürütme planlarını inceleyerek sorguları ve indeksleri düzenliyorum.",
       },
     ],
-    stack: ["BPM", "Forms", "Workflow", "Reporting"],
+    stack: ["C#", "Power Automate", "SQL Server"],
   },
   {
-    company: "PilenPak Ambalaj",
-    role: "IT Intern",
-    positioning: "IT Operasyonları · Uygulama Desteği",
+    company: "Uzser Teknoloji",
+    role: "Yazılım Destek Uzmanı",
+    positioning: "ERP desteği · Raporlama · Veritabanı performansı",
+    period: "Kasım 2024 – Şubat 2026",
+    type: "full-time",
     summary:
-      "Fabrika uygulamalarının sürekliliğini destekledim ve operasyonel yazılım süreçlerinde geliştirme çalışmalarına katkı sağladım.",
-    period: "Haziran 2023 – Ağustos 2023",
-    type: "intern",
+      "Kurumsal ERP sistemlerinin backend ve veritabanı tarafında yazılım desteği verdim. Kullanıcılarla birlikte sorunların kaynağını araştırdım ve raporlama ihtiyaçlarını belirledim.",
     highlights: [
-      "Fabrika programları yönetildi ve teknik sorunlar çözüldü",
-      "Java, JSP ve PL/SQL ile operasyonel süreçler optimize edildi",
-      "Program stabilitesi ve fabrika operasyonları iyileştirildi",
+      "Kurumsal ERP sistemlerinde yazılım desteği verdim ve SQL Server raporları geliştirdim.",
+      "Yürütme planlarını inceleyip sorguları ve indeksleri düzenleyerek veritabanı performansını iyileştirdim.",
     ],
     focusAreas: [
       {
-        title: "Teknik operasyon",
+        title: "ERP desteği",
         description:
-          "Fabrika programlarının takibi ve kullanıcıların karşılaştığı teknik sorunların çözümü.",
+          "Canlı sistemlerde hataları giderdim, bakım çalışmalarını ve sürüm güncellemelerini yürüttüm.",
       },
       {
-        title: "Uygulama geliştirme",
+        title: "SQL raporları",
         description:
-          "Java, JSP ve PL/SQL ile operasyonel süreçleri destekleyen geliştirme çalışmaları.",
+          "Kullanıcıların ihtiyaçlarına göre SQL Server’da karmaşık sorgular, görünümler ve raporlar geliştirdim.",
       },
+      {
+        title: "Veritabanı performansı",
+        description:
+          "Yürütme planlarını inceleyip yavaş sorguları belirledim. Sorguları ve indeksleri düzenleyerek performansı artırdım.",
+      },
+    ],
+    stack: ["SQL Server", "T-SQL", "ERP"],
+  },
+  {
+    company: "SYPR Yazılım Yapay Zeka",
+    role: "Yazılım Mühendisi Stajyeri",
+    positioning: "Yapay zekâ · Web geliştirme",
+    period: "Şubat 2024 – Haziran 2024",
+    type: "intern",
+    summary:
+      "Yapay zekâ destekli bir reklam optimizasyon uygulamasında çalıştım. Node.js, JavaScript, AppSmith ve Vue.js ile hem arayüz hem de backend tarafında veriye dayalı ürün özelliklerinin geliştirilmesine katkıda bulundum.",
+    highlights: [
+      "Yapay zekâ destekli bir reklam optimizasyon uygulamasında çalıştım.",
+      "Arayüz ve backend tarafında veriye dayalı ürün özelliklerinin geliştirilmesine katkıda bulundum.",
+    ],
+    stack: ["Node.js", "JavaScript", "AppSmith", "Vue.js"],
+  },
+  {
+    company: "Teleset Group",
+    role: "BT Stajyeri",
+    positioning: "İş akışları · Raporlama",
+    period: "Eylül 2023 – Ocak 2024",
+    type: "intern",
+    summary:
+      "İş süreçlerini dijitalleştirmek için kullanılan formların ve iş akışlarının tasarımına destek verdim. Süreç yönetimi ve raporlama çalışmalarına katkıda bulundum.",
+    highlights: [
+      "Form ve iş akışlarının tasarımına destek verdim.",
+      "İş süreçlerinin dijitalleştirilmesine ve raporlanmasına katkıda bulundum.",
+    ],
+  },
+  {
+    company: "PilenPak Ambalaj",
+    role: "BT Stajyeri",
+    positioning: "Fabrika uygulamaları · Teknik destek",
+    period: "Haziran 2023 – Ağustos 2023",
+    type: "intern",
+    summary:
+      "Fabrikada kullanılan uygulamalardaki teknik sorunları Java, JSP ve PL/SQL ile giderdim. Uygulamaların daha kararlı çalışmasına ve üretim süreçlerinin iyileştirilmesine katkıda bulundum.",
+    highlights: [
+      "Fabrika uygulamalarındaki teknik sorunları Java, JSP ve PL/SQL ile giderdim.",
+      "Uygulamaların daha kararlı çalışmasına katkıda bulundum.",
     ],
     stack: ["Java", "JSP", "PL/SQL"],
   },
