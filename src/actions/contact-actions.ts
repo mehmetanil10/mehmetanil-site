@@ -138,7 +138,7 @@ export async function submitContact(
 
   await sendTelegramMessage(
     [
-      "📩 Yeni iletişim mesajı",
+      `${String.fromCodePoint(0x1f4e9)} Yeni iletişim mesajı`,
       "",
       `Gönderen: ${notificationLine(createdMessage.name, 80)}`,
       `Konu: ${notificationLine(createdMessage.subject, 120)}`,

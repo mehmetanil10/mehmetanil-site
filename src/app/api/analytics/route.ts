@@ -14,7 +14,8 @@ export const runtime = "nodejs";
 
 const VISITOR_ID_PATTERN = /^[a-zA-Z0-9-]{20,80}$/;
 const SOURCE_PATTERN = /^(direct|linkedin|github|google|other:[a-z0-9.-]{1,64})$/;
-const VISITOR_MILESTONES = [100, 50, 25, 10] as const;
+const OVER_100 = 101;
+const VISITOR_MILESTONES = [OVER_100, 100, 50, 25, 20, 15, 10] as const;
 const ANALYTICS_COOKIE = "mehmetanil-analytics-id";
 const MAX_BODY_BYTES = 2_048;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -209,9 +210,11 @@ async function notifyVisitorMilestone(date: string, visitorCount: number) {
   }).format(new Date(`${date}T12:00:00Z`));
   const sent = await sendTelegramMessage(
     [
-      "🎯 Günlük ziyaretçi hedefi",
+      `${String.fromCodePoint(0x1f3af)} Günlük ziyaretçi hedefi`,
       "",
-      `Bugün ${threshold} benzersiz ziyaretçiye ulaştınız.`,
+      threshold === OVER_100
+        ? "Bugün 100 benzersiz ziyaretçiyi aştınız! (100+)"
+        : `Bugün ${threshold} benzersiz ziyaretçiye ulaştınız.`,
       `Güncel sayı: ${visitorCount}`,
       `Tarih: ${formattedDate}`,
       "",
